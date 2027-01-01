@@ -6,6 +6,9 @@ def qemuVersion = rootProject.findProperty('qemuVersion') ?: '11.2.0' // fallbac
 tasks.register('syncQemuValues') {
     doLast {
         def srcDir = file("${projectDir}/qemu-values/${qemuVersion}")
+        if (!srcDir.isDirectory()) {
+            throw new GradleException("No QEMU value resources for version ${qemuVersion}: ${srcDir}")
+        }
         def destDir = file("${projectDir}/src/main/res/raw")
         destDir.mkdirs()
         copy {
