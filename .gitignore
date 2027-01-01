@@ -1,0 +1,43 @@
+# Android/Gradle
+*.iml
+.idea/
+.gradle/
+local.properties
+build/
+**/build/
+.cxx/
+.externalNativeBuild/
+
+# Native backend outputs are reproducible from the pinned sources.
+*.apk
+*.so
+*.a
+qubevm/src/main/jniLibs/
+qubevm/src/main/libs/
+qubevm/src/main/obj/
+qubevm/src/main/assets/roms/*.fd
+# QEMU value lists are generated into res/raw by syncQemuValues.
+qubevm/src/main/res/raw/
+qubevm/src/main/jni/qemu/
+qubevm/src/main/jni/glib/
+qubevm/src/main/jni/libffi/
+qubevm/src/main/jni/pixman/
+qubevm/src/main/jni/libepoxy/
+qubevm/src/main/jni/virglrenderer/
+qubevm/src/main/jni/dxvk/
+qubevm/src/main/jni/bios/
+
+# Signing and local devices
+keystore/
+*.keystore
+*.jks
+
+# Python/tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp

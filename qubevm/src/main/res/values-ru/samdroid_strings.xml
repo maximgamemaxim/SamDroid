@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="samdroid_compatibility">Совместимость</string>
+    <string name="samdroid_compatibility_title">Что может запустить SamDroid</string>
+    <string name="samdroid_host_info"><![CDATA[ABI устройства: %1$s\nАрхитектура гостей: %2$s\n/dev/kvm: %3$s\nKVM доступен этой сборке: %4$s]]></string>
+    <string name="samdroid_kvm_node_present">есть (нужны дополнительные права)</string>
+    <string name="samdroid_kvm_node_missing">отсутствует; нужен TCG</string>
+    <string name="samdroid_supported_features"><![CDATA[В совместимой гостевой системе доступны: виртуальный экран (QGE или VNC), тач и клавиатура, виртуальные диски, звук (AAudio в QGE) и пользовательская сеть (SLIRP).\n\nЭто эмулированные устройства, а не физическое железо телефона.]]></string>
+    <string name="samdroid_unsupported_features"><![CDATA[Не реализовано: эмуляция Galaxy S7 / Exynos 8890 / Snapdragon 820, загрузка стоковой прошивки Samsung или TWRP для конкретной модели, cellular-модем, NFC-контроллер/secure element, камера и прямой доступ к GPU телефона. KVM требует кастомного ядра и /dev/kvm; на стоковом Infinix обычно используется более медленный TCG.]]></string>
+    <string name="samdroid_firmware_warning">Не подключайте Samsung TAR/MD5 или TWRP как диск ВМ. Используйте общий ARM64-образ гостевой системы для выбранной машины QEMU (обычно virt).</string>
+    <string name="samdroid_incompatible_image">Несовместимый образ ВМ</string>
+    <string name="samdroid_incompatible_image_message">Похоже, файл является прошивкой или восстановлением для конкретного устройства и не может загрузиться в общей QEMU-ВМ: %1$s\n\nВыберите общий ARM64-образ диска.</string>
+    <string name="about_backend">Backend QubeVM</string>
+</resources>

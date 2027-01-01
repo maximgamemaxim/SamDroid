@@ -1,0 +1,6 @@
+SamDroid 0.1.0 — experimental QEMU backend integration
+
+- Rebranded the Android application as SamDroid.
+- Added ARM64-oriented native build defaults and safe TCG fallback.
+- Added a compatibility screen and Samsung/TWRP disk-image guard.
+- Samsung Galaxy S7 firmware, model-specific TWRP, cellular and NFC are not supported.
