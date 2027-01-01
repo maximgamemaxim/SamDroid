@@ -1,0 +1,66 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".QubeQGEActivity">
+
+    <item
+        android:id="@+id/itemKeyboard"
+        android:icon="@drawable/keyboard_24px"
+        android:title="@string/showkbd_label" />
+    <item
+        android:id="@+id/itemVirtualKeys"
+        android:icon="@drawable/keyboard_onscreen_24px"
+        android:title="@string/toggle_virtual_keys" />
+    <item
+        android:id="@+id/itemKeyboardMapper"
+        android:icon="@drawable/gamepad_24px"
+        android:title="@string/ToggleKeyMapper" />
+    <item
+        android:id="@+id/itemKeyboardLayout"
+        android:icon="@drawable/language_24px"
+        android:title="@string/keyboard_layout" />
+    <item
+        android:id="@+id/itemMouse"
+        android:icon="@drawable/mouse_24px"
+        android:title="@string/center_mouse" />
+    <item
+        android:id="@+id/itemZoom"
+        android:icon="@drawable/zoom_in_24px"
+        android:title="@string/magnifier" />
+    <item
+        android:id="@+id/itemConsoleToggle"
+        android:icon="@drawable/terminal_24px"
+        android:title="@string/console_toggle" />
+    <item
+        android:id="@+id/itemDrives"
+        android:icon="@drawable/hard_drive_24px"
+        android:title="@string/drives"/>
+    <item
+        android:id="@+id/itemVolume"
+        android:icon="@drawable/volume_up_24px"
+        android:title="@string/volume"/>
+    <item
+        android:id="@+id/itemShareFolder"
+        android:icon="@drawable/folder_24px"
+        android:title="@string/share_folder_server"/>
+    <item
+        android:id="@+id/itemHideToolbar"
+        android:title="@string/hide_toolbar" />
+    <item
+        android:id="@+id/itemSendText"
+        android:title="@string/button_send_text" />
+    <item
+        android:id="@+id/itemReset"
+        android:title="@string/reset" />
+    <item
+        android:id="@+id/itemShutdown"
+        android:title="@string/shutdown" />
+    <item
+        android:id="@+id/itemMinimize"
+        android:title="@string/minimize" />
+    <item
+        android:id="@+id/itemScreenshot"
+        android:title="@string/screenshot" />
+    <item
+        android:id="@+id/itemViewLog"
+        android:title="@string/view_log" />
+</menu>

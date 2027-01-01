@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="samdroid_compatibility">Compatibility</string>
+    <string name="samdroid_compatibility_title">What SamDroid can run</string>
+    <string name="samdroid_host_info"><![CDATA[Host ABIs: %1$s\nGuest architecture: %2$s\n/dev/kvm node: %3$s\nKVM available to this build: %4$s]]></string>
+    <string name="samdroid_kvm_node_present">present (permission is still required)</string>
+    <string name="samdroid_kvm_node_missing">not present; TCG is required</string>
+    <string name="samdroid_supported_features"><![CDATA[Supported in a compatible guest: virtual display (QGE or VNC), touch/keyboard, virtual disks, audio (AAudio in QGE), and user-mode networking (SLIRP).\n\nThese are emulated devices, not the phone\'s physical hardware.]]></string>
+    <string name="samdroid_unsupported_features"><![CDATA[Not provided by this project: Samsung Galaxy S7 / Exynos 8890 / Snapdragon 820 machine emulation, Samsung stock firmware or model-specific TWRP boot, cellular modem, NFC controller/secure element, camera, and direct access to the host GPU. KVM requires a custom kernel and /dev/kvm; stock Infinix normally uses TCG and will be slower.]]></string>
+    <string name="samdroid_firmware_warning">Do not attach Samsung TAR/MD5 packages or TWRP images as a VM disk. Use a generic ARM64 guest image built for the selected QEMU machine (normally virt).</string>
+    <string name="samdroid_incompatible_image">Incompatible VM image</string>
+    <string name="samdroid_incompatible_image_message">This file looks like a Samsung/TWRP device-specific package and cannot boot in a generic QEMU VM: %1$s\n\nChoose a generic ARM64 disk image instead.</string>
+    <string name="about_backend">QubeVM backend</string>
+</resources>
