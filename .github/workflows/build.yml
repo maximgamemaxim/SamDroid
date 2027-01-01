@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -101,9 +101,42 @@ jobs:
       - name: Build debug APK and run unit tests
         run: ./gradlew :qubevm:assembleDebug :qubevm:testDebugUnitTest --no-daemon --stacktrace
 
+      - name: Verify the debug APK
+        run: |
+          set -euo pipefail
+          apks=(qubevm/build/outputs/apk/debug/*.apk)
+          if [[ ${#apks[@]} -ne 1 || ! -f "${apks[0]}" ]]; then
+            echo 'Expected exactly one debug APK' >&2
+            exit 1
+          fi
+          apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          [[ -n "$apksigner" ]]
+          "$apksigner" verify --verbose "${apks[0]}"
+          unzip -l "${apks[0]}" | grep -F 'lib/arm64-v8a/libqemu-system-aarch64.so'
+          unzip -l "${apks[0]}" | grep -F 'assets/QEMU_VERSION'
+          unzip -p "${apks[0]}" assets/QEMU_VERSION | grep -Fx '11.2.0'
+
       - name: Upload the test APK
         uses: actions/upload-artifact@v4
         with:
           name: samdroid-arm64-test
           path: qubevm/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish the ARM64 test release
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/arena/8ac5248d-samdroid'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          apks=(qubevm/build/outputs/apk/debug/*.apk)
+          tag=v0.1.0-debug
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "${apks[0]}" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "${apks[0]}" \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title 'SamDroid 0.1.0 (ARM64 test build)' \
+              --notes 'Experimental debug-signed ARM64 build. Samsung S7 firmware and model-specific TWRP are not supported; KVM is disabled by default and performance has not been benchmarked.' \
+              --prerelease --latest=false
+          fi
